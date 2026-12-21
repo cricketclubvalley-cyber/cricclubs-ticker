@@ -977,8 +977,9 @@ if(debugEvent){
       // started yet is simply skipped
       blocks=m.inns.map(function(s,i){ return s? innBlockFromStats(s, i===0?"a":"b") : ""; }).join('');
     } else {
-  blocks=innBlock(d.team1Name,d.team1Score,d.team1Wickets,d.team1Overs,d.team1TopBatsman,d.team2TopBowlers,"a")
+blocks=innBlock(d.team1Name,d.team1Score,d.team1Wickets,d.team1Overs,d.team1TopBatsman,d.team2TopBowlers,"a")
 + innBlock(d.team2Name,d.team2Score,d.team2Wickets,d.team2Overs,d.team2TopBatsman,d.team1TopBowlers,"b");
+
 
     }
     var el=$("scorecard");

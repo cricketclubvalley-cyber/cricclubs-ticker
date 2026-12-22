@@ -292,6 +292,29 @@
   var DEFAULT_API = "https://ccticker.tclnc.workers.dev/";  // deployed Cloudflare Worker
 
   var q       = new URLSearchParams(location.search);
+  // Direct CricClubs match URL support
+if (q.has("matchUrl")) {
+    var ccUrl = new URL(q.get("matchUrl"));
+    var ccParts = ccUrl.pathname.split("/").filter(Boolean);
+
+    if (
+        ccUrl.protocol === "https:" &&
+        ["cricclubs.com", "www.cricclubs.com"].includes(ccUrl.hostname) &&
+        ccParts.length === 3 &&
+        ccParts[0].toLowerCase() === "clashofthetitans" &&
+        ccParts[1].toLowerCase() === "results" &&
+        /^[A-Za-z0-9_-]{10,64}$/.test(ccParts[2])
+    ) {
+        q.set("club", "ZeVfwBV8ILAszptu0Jc2oQ");
+        q.set("id", ccParts[2]);
+        q.set("api",
+            "https://bsk-cricclubs-proxy.saajidfazil.workers.dev/"
+        );
+        q.delete("fixture");
+    } else {
+        throw new Error("Unsupported CricClubs match URL");
+    }
+}
 
 var leagueClubMap = {
   "scclofficial": "7302",

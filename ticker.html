@@ -972,7 +972,8 @@ if(debugEvent){
     var res= banner? '<div class="'+(isNote?"sc-note":"sc-result")+'">'+(isNote?esc(banner):banner)+'</div>':'';
     var toss= (!isSplash && d.tossResult)? '<div class="sc-toss">'+esc(d.tossResult)+'</div>':'';
     var blocks;
-    if (m && (m.inns[0]||m.inns[1])){
+    if (String(clubId) !== "ZeVfwBV8ILAszptu0Jc2oQ"
+    && m && (m.inns[0] || m.inns[1])) {
       // live: innings order from the ball feed; an innings that hasn't
       // started yet is simply skipped
       blocks=m.inns.map(function(s,i){ return s? innBlockFromStats(s, i===0?"a":"b") : ""; }).join('');
